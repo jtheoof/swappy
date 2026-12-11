@@ -572,7 +572,7 @@
                     <child>
                       <object class="GtkButton" id="text-minus-button">
                         <property name="visible">True</property>
-                        <property name="can_focus">True</property>
+                        <property name="can_focus">False</property>
                         <property name="receives_default">True</property>
                         <property name="image">zoom-out1</property>
                         <property name="always_show_image">True</property>
@@ -587,7 +587,7 @@
                     <child>
                       <object class="GtkButton" id="text-size-button">
                         <property name="visible">True</property>
-                        <property name="can_focus">True</property>
+                        <property name="can_focus">False</property>
                         <property name="receives_default">True</property>
                         <property name="always_show_image">True</property>
                         <signal name="clicked" handler="text_size_reset_handler" swapped="no"/>
@@ -601,7 +601,7 @@
                     <child>
                       <object class="GtkButton" id="text-plus-button">
                         <property name="visible">True</property>
-                        <property name="can_focus">True</property>
+                        <property name="can_focus">False</property>
                         <property name="receives_default">True</property>
                         <property name="image">zoom-in1</property>
                         <property name="always_show_image">True</property>
