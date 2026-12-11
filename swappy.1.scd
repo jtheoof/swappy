@@ -113,7 +113,8 @@ formats are: standard name (one of: https://github.com/rgb-x/system/blob/master/
 - *r* *s*: Switch to Rectangle (Square)
 - *o*: Switch to Ellipse (Circle)
 - *a*: Switch to Arrow
-- *d*: Switch to Blur (d stands for droplet)
+- *d*: Switch to Blur (d stands for droplet). Blur is not a safe way to hide
+  sensitive text, use a filled rectangle instead.
 - *c*: Switch to Crop
 
 - *R*: Use Red Color
