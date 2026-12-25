@@ -297,11 +297,9 @@ void paint_update_temporary_text_clip(struct swappy_state *state, gdouble x,
                                       gdouble y) {
   struct swappy_paint *paint = state->temp_paint;
 
-  if (!paint) {
+  if (!paint || paint->type != SWAPPY_PAINT_MODE_TEXT) {
     return;
   }
-
-  g_assert(paint->type == SWAPPY_PAINT_MODE_TEXT);
 
   paint->can_draw = true;
   paint->content.text.to.x = x;
