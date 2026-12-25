@@ -548,6 +548,12 @@ gboolean window_keypress_handler(GtkWidget *widget, GdkEventKey *event,
     /* ctrl-v: paste */
     if (event->state & GDK_CONTROL_MASK && event->keyval == GDK_KEY_v) {
       clipboard_paste_selection(state);
+    } else if (event->state & GDK_CONTROL_MASK && event->keyval == GDK_KEY_s) {
+      save_clicked_handler(NULL, state);
+      return TRUE;
+    } else if (event->state & GDK_CONTROL_MASK && event->keyval == GDK_KEY_S) {
+      action_save_as(state);
+      return TRUE;
     } else {
       paint_update_temporary_text(state, event);
     }
