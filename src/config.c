@@ -135,6 +135,12 @@ static void load_config_from_file(struct swappy_config *config,
       g_free(save_dir);
       g_free(config->save_dir);
       config->save_dir = save_dir_expanded;
+    } else {
+      g_warning(
+          "save_dir: ignoring '%s', it must be a path (commands are not "
+          "supported) - using '%s'",
+          save_dir, config->save_dir);
+      g_free(save_dir);
     }
   } else {
     g_info("save_dir is missing in %s (%s)", file, error->message);
