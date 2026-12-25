@@ -121,7 +121,7 @@ static void load_config_from_file(struct swappy_config *config,
 
   if (error == NULL) {
     wordexp_t p;
-    if (wordexp(save_dir, &p, 0) == 0) {
+    if (wordexp(save_dir, &p, WRDE_NOCMD) == 0) {
       save_dir_expanded = g_strdup(p.we_wordv[0]);
       wordfree(&p);
       if (!save_dir_expanded || !folder_exists(save_dir_expanded)) {
