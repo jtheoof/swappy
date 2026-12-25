@@ -6,7 +6,7 @@
 gchar *string_remove_at(gchar *str, glong pos) {
   glong str_len = strlen(str);
   glong ustr_len = g_utf8_strlen(str, -1);
-  gchar *new_str = g_new0(gchar, MAX(str_len, 1));
+  gchar *new_str = g_new0(gchar, str_len + 1);
   gchar *buffer_source = str;
   gchar *buffer_copy = new_str;
   glong i = 0;
