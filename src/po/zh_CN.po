@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: swappy\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 21:56-0500\n"
+"POT-Creation-Date: 2026-12-24 22:13-0500\n"
 "PO-Revision-Date: 2020-06-21 21:57-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,58 +17,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: res/swappy.glade:466
+#: res/swappy.glade:489
 msgid "Line Width"
 msgstr "行宽"
 
-#: res/swappy.glade:536
+#: res/swappy.glade:559
 msgid "Text Size"
 msgstr "文本大小"
 
-#: res/swappy.glade:606
+#: res/swappy.glade:629
 msgid "Transparency"
 msgstr ""
 
-#: res/swappy.glade:672
+#: res/swappy.glade:695
 msgid "Fill shape"
 msgstr "填充"
 
-#: res/swappy.glade:677
+#: res/swappy.glade:700
 msgid "Toggle shape filling"
 msgstr "切换填充状态"
 
-#: res/swappy.glade:689
+#: res/swappy.glade:712
 msgid "Transparent"
 msgstr ""
 
-#: res/swappy.glade:694
+#: res/swappy.glade:717
 msgid "Toggle transparency"
 msgstr ""
 
-#: res/swappy.glade:769
+#: res/swappy.glade:792
 msgid "Toggle Paint Panel"
 msgstr "切换绘图板状态"
 
-#: res/swappy.glade:795
+#: res/swappy.glade:818
 msgid "Undo Last Paint"
 msgstr "撤销"
 
-#: res/swappy.glade:814
+#: res/swappy.glade:837
 msgid "Redo Previous Paint"
 msgstr "恢复"
 
-#: res/swappy.glade:831
+#: res/swappy.glade:854
 msgid "Clear Paints"
 msgstr "清除绘图"
 
-#: res/swappy.glade:859
+#: res/swappy.glade:882
 msgid "Copy Surface"
 msgstr "复制"
 
-#: res/swappy.glade:875
+#: res/swappy.glade:898
 msgid "Save Surface"
 msgstr "保存"
-
-#: res/swappy.glade:891
-msgid "Save Surface As..."
-msgstr "另存为..."

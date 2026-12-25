@@ -424,7 +424,7 @@ void save_clicked_handler(GtkWidget *widget, struct swappy_state *state) {
   save_state_to_file_or_folder(state, NULL);
 }
 
-void save_as_clicked_handler(GtkWidget *widget, struct swappy_state *state) {
+static void action_save_as(struct swappy_state *state) {
   // Commit a potential paint (e.g. text being written)
   commit_state(state);
 
@@ -578,7 +578,7 @@ gboolean window_keypress_handler(GtkWidget *widget, GdkEventKey *event,
         save_state_to_file_or_folder(state, NULL);
         break;
       case GDK_KEY_S:
-        save_as_clicked_handler(NULL, state);
+        action_save_as(state);
         break;
       case GDK_KEY_b:
         action_toggle_painting_panel(state, NULL);
