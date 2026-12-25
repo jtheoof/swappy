@@ -354,6 +354,8 @@ void paint_commit_temporary(struct swappy_state *state) {
     state->paints = g_list_prepend(state->paints, paint);
     switch (paint->type) {
       case SWAPPY_PAINT_MODE_CROP:
+        // last_crop may have changed since the drag began (undo while dragging)
+        paint->content.crop.prev_crop = state->last_crop;
         state->last_crop = paint;
         break;
       default:
