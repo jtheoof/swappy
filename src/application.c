@@ -87,7 +87,7 @@ void application_finish(struct swappy_state *state) {
   g_free(state->file_str);
   g_free(state->geometry);
   g_free(state->window);
-  g_object_unref(state->ui->im_context);
+  g_clear_object(&state->ui->im_context);
   g_free(state->ui);
 
   g_object_unref(state->app);
@@ -1300,7 +1300,7 @@ bool application_init(struct swappy_state *state) {
 
   g_application_add_main_option_entries(G_APPLICATION(state->app), cli_options);
 
-  state->ui = g_new(struct swappy_state_ui, 1);
+  state->ui = g_new0(struct swappy_state_ui, 1);
   state->ui->panel_toggled = false;
 
   g_signal_connect(state->app, "command-line", G_CALLBACK(command_line_handler),
