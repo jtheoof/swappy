@@ -517,6 +517,28 @@ static void clipboard_paste_selection(struct swappy_state *state) {
   }
 }
 
+// A paint other than text is only temporary while it is being dragged.
+static gboolean is_dragging_paint(struct swappy_state *state) {
+  return state->temp_paint && state->temp_paint->type != SWAPPY_PAINT_MODE_TEXT;
+}
+
+static gboolean is_tool_shortcut(guint keyval) {
+  switch (keyval) {
+    case GDK_KEY_b:
+    case GDK_KEY_e:
+    case GDK_KEY_t:
+    case GDK_KEY_s:
+    case GDK_KEY_r:
+    case GDK_KEY_o:
+    case GDK_KEY_a:
+    case GDK_KEY_d:
+    case GDK_KEY_c:
+      return TRUE;
+    default:
+      return FALSE;
+  }
+}
+
 // Returns TRUE when the key was handled, so GTK stops propagating the event,
 // and FALSE otherwise so default handling (focus navigation, button
 // activation...) still applies.
@@ -575,6 +597,11 @@ gboolean window_keypress_handler(GtkWidget *widget, GdkEventKey *event,
         return FALSE;
     }
   } else {
+    // Changing tool now would leave the paint being dragged unfinished.
+    if (is_dragging_paint(state) && is_tool_shortcut(event->keyval)) {
+      return TRUE;
+    }
+
     switch (event->keyval) {
       case GDK_KEY_Escape:
       case GDK_KEY_q:
