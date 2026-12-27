@@ -122,7 +122,8 @@ static void load_config_from_file(struct swappy_config *config,
   if (error == NULL) {
     wordexp_t p;
     if (wordexp(save_dir, &p, WRDE_NOCMD) == 0) {
-      save_dir_expanded = g_strdup(p.we_wordv[0]);
+      // wordexp splits a path that contains spaces into several words.
+      save_dir_expanded = p.we_wordc ? g_strjoinv(" ", p.we_wordv) : NULL;
       wordfree(&p);
       if (!save_dir_expanded || !folder_exists(save_dir_expanded)) {
         g_info("save_dir: attempting to create non-existent directory '%s'",
