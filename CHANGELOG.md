@@ -2,6 +2,57 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.9.0](https://github.com/jtheoof/swappy/compare/v1.8.0...v1.9.0) (2026-12-28)
+
+### Notes
+
+* **ui:** the window can now be resized, and the image scales to fit it. On tiling compositors such as Sway and Hyprland, swappy now opens as a tiled window instead of floating. To keep it floating, add a window rule that matches the `swappy` app id. See [Tiling window managers](README.md#tiling-window-managers) for examples.
+* **keys:** `c` now switches to the new Crop tool instead of Ellipse. Use `o` to switch to Ellipse.
+* **config:** `save_dir` no longer runs commands such as `$(xdg-user-dir PICTURES)`. Such a value is ignored and the default folder is used. Use a path instead, such as `$HOME/Pictures`. Variables and `~` still work.
+* **output:** the file extension now sets the image format, also with `-o`. For example, `-o shot.jpg` used to write PNG data and now writes a real JPEG. Use a `.png` name to keep PNG.
+
+
+
+### Features
+
+* **application:** add Save As dialog (Ctrl+Shift+S) ([5b1aaab](https://github.com/jtheoof/swappy/commit/5b1aaab766f582851a163d1402b2d2d9f6b6eced))
+* **cli:** add --no-decorations option ([f082820](https://github.com/jtheoof/swappy/commit/f0828205955b51734eabe637f5312f2fed7b83d9)), closes [#222](https://github.com/jtheoof/swappy/issues/222)
+* **clipboard:** offer every image type while swappy is open ([97037bc](https://github.com/jtheoof/swappy/commit/97037bcee277c2db6f7ee2bd8d59e3e96c041755))
+* **config:** read config from XDG_CONFIG_DIRS (/etc/xdg) as a fallback ([8835c8a](https://github.com/jtheoof/swappy/commit/8835c8abe55df237dd5928c0b2cfd913aadf414d))
+* **crop:** add cropping tool ([4e94a51](https://github.com/jtheoof/swappy/commit/4e94a516a80efcfb1db7844ef06cbbd273ebf857)), closes [#55](https://github.com/jtheoof/swappy/issues/55) [#155](https://github.com/jtheoof/swappy/issues/155)
+* **i18n:** add georgian translation ([979d819](https://github.com/jtheoof/swappy/commit/979d819aee18e02c759155b8b297850f25bdcda2))
+* **i18n:** update turkish translation ([ff7d641](https://github.com/jtheoof/swappy/commit/ff7d641b8c0d461b8a90448a5893e4aa3a0533b1))
+* **paint:** add shift constraint and extend ctrl centering to blur ([0d8e3aa](https://github.com/jtheoof/swappy/commit/0d8e3aa9a1d51db6030e0ce80ea5d3a2b79fe2e8))
+* **ui:** propose minimal mode without any decorations ([8fdc298](https://github.com/jtheoof/swappy/commit/8fdc298142f48277700a16eaca53ac62738db4db))
+
+
+### Bug Fixes
+
+* **application:** avoid crash when the image cannot be loaded ([8ada19d](https://github.com/jtheoof/swappy/commit/8ada19dbac4f855b6bed3596ba7c68b8f1bb2412))
+* **clipboard:** only offer image types that can hold a screenshot ([1e13661](https://github.com/jtheoof/swappy/commit/1e136616957f92cd3720e29251a6e42c078eed7a)), closes [#221](https://github.com/jtheoof/swappy/issues/221)
+* **config:** accept spaces in save_dir ([c3c0dfd](https://github.com/jtheoof/swappy/commit/c3c0dfd70c5868cda0b72b08b0e062f8a6285e4c))
+* **config:** do not run commands from save_dir ([e4284b4](https://github.com/jtheoof/swappy/commit/e4284b4b444a5b8a628c70f9f55914064b505487))
+* **config:** warn when save_dir is ignored ([bfba999](https://github.com/jtheoof/swappy/commit/bfba999ecf413474dd142b136476dd73132d026f))
+* **crop:** avoid use-after-free when undoing during a drag ([6341c5b](https://github.com/jtheoof/swappy/commit/6341c5b181cece991afa51418a2c5379286f1887))
+* **i18n:** load translations from the install prefix ([d8fa356](https://github.com/jtheoof/swappy/commit/d8fa356b3c0129edf7dc40b198bc25f33b2e54fb))
+* **meson:** add missing dependency on gio-unix-2.0 ([ca96fdf](https://github.com/jtheoof/swappy/commit/ca96fdf1488fcc1c8a17ba66d5d4ff64bff31e7d))
+* **meson:** allow building from a tarball without a git repo ([389271d](https://github.com/jtheoof/swappy/commit/389271d767f6ff417401c715c4f13491877839e2)), closes [#211](https://github.com/jtheoof/swappy/issues/211)
+* **paint:** ignore tool shortcuts during a drag ([315c197](https://github.com/jtheoof/swappy/commit/315c1979c92809b9f81675dd871186257a283b06))
+* **paint:** keep centered and square blur inside the image ([10a593f](https://github.com/jtheoof/swappy/commit/10a593fbc14f42cf19345c16f956c1c794267939))
+* **paint:** update shape when Shift is pressed while Control is held ([22ee5d4](https://github.com/jtheoof/swappy/commit/22ee5d460e1bc4357f8bc7100dfbe2f9494237ef))
+* **pixbuf:** save in the format of the file extension ([464f15c](https://github.com/jtheoof/swappy/commit/464f15cec626b98bf5b521ab5966cfab5f723421))
+* **text:** avoid out-of-bounds read when nothing is deleted ([03c7325](https://github.com/jtheoof/swappy/commit/03c7325bac9fc8b20614d40ebd24fe448c003343))
+* **text:** make the save shortcuts work while typing ([a04b9dc](https://github.com/jtheoof/swappy/commit/a04b9dcbb850f494f8936c8365b46c6496591872))
+* **ui:** avoid per-event heap allocation in coordinate mapping ([fe3c8e8](https://github.com/jtheoof/swappy/commit/fe3c8e837a9419910a49b2798095905694b6b3f7))
+* **ui:** don't let text size buttons take keyboard focus ([de87f73](https://github.com/jtheoof/swappy/commit/de87f7361bf92f4adcb81102c1bc837ed2bbe832)), closes [#194](https://github.com/jtheoof/swappy/issues/194)
+* **ui:** don't let transparency buttons take keyboard focus ([e9e25ab](https://github.com/jtheoof/swappy/commit/e9e25ab6f1a70c038c3876a1bb89a4bf4723726f))
+* **ui:** keep the whole image visible at any window size ([d835120](https://github.com/jtheoof/swappy/commit/d835120a3928233ba7ff9158c7fe68f620d66fc9))
+* **ui:** preserve header widgets in undecorated mode ([a1e3347](https://github.com/jtheoof/swappy/commit/a1e334775af1ab227f218c9de43e9567c3e69c91))
+* **ui:** remove accelerator on redo button ([#215](https://github.com/jtheoof/swappy/issues/215)) ([bb71a38](https://github.com/jtheoof/swappy/commit/bb71a3866b6a73d019ceb9e0e523e13db1e64d27))
+* **ui:** return gboolean from key event handlers ([e24a051](https://github.com/jtheoof/swappy/commit/e24a051833f43d5485a30513d0a6954c280b1f7a)), closes [#215](https://github.com/jtheoof/swappy/issues/215)
+* **ui:** scale the image uniformly to fit, never enlarged, centered ([0a0b8b1](https://github.com/jtheoof/swappy/commit/0a0b8b10cd36748c16cc9fe3a2c238cf11ddf4fb)), closes [#117](https://github.com/jtheoof/swappy/issues/117)
+* **ui:** size the window so the image is drawn 1:1 at startup ([37a35c9](https://github.com/jtheoof/swappy/commit/37a35c9f50723ecff1f9541eb93d540aff66badc))
+
 ## [1.8.0](https://github.com/jtheoof/swappy/compare/v1.7.1...v1.8.0) (2025-08-27)
 
 
