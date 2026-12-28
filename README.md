@@ -61,7 +61,7 @@ transparency=50
 ```
 
 - `save_dir` is where swappshots will be saved, can contain env variables, when it does not exist, swappy attempts to create it first, but does not abort if directory creation fails
-- `save_filename_format`: is the filename template, if it contains a date format, this will be parsed into a timestamp. Format is detailed in [strftime(3)](https://man.archlinux.org/man/strftime.3). If this date format is missing, filename will have no timestamp
+- `save_filename_format`: is the filename template, if it contains a date format, this will be parsed into a timestamp. Format is detailed in [strftime(3)](https://man.archlinux.org/man/strftime.3). If this date format is missing, filename will have no timestamp. The file extension sets the format, see [Limitations](#limitations)
 - `show_panel` is used to toggle the paint panel on or off upon startup
 - `show_decorations` is used to toggle the toolbar, window decorations and image gutter on or off upon startup (setting it to `false` leaves only the image, use keyboard shortcuts to edit). The `--no-decorations` command-line option does the same for a single run, overriding the config
 - `line_size` is the default line size (must be between 1 and 50)
@@ -142,7 +142,7 @@ Other compositors usually have an equivalent rule that matches on app id.
 
 - **Copy**: While swappy is open, the copied image is offered in every image format GTK supports (`image/png`, `image/bmp`, `image/tiff`, ...), so applications that need a format other than PNG (e.g. Remmina) can paste it. When swappy exits, it hands the image to `wl-copy`, as PNG only. If you don't have [wl-clipboard] installed, the clipboard is lost when you close swappy. This is because GTK 3.24 [has not implemented persistent storage on wayland backend yet](https://gitlab.gnome.org/GNOME/gtk/blob/3.24.13/gdk/wayland/gdkdisplay-wayland.c#L857). We need to do it on the [Wayland level](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-data-control-unstable-v1.xml), or wait for GTK 4.
 - **Fonts**: Swappy relies on Font Awesome 5 being present to properly render the icons. On Arch you can simply install those with: `sudo pacman -S otf-font-awesome`
-- **Output Format**: Only PNG is supported.
+- **Output Format**: The file extension sets the format, such as `.jpg` or `.webp`, if [gdk-pixbuf](https://gitlab.gnome.org/GNOME/gdk-pixbuf) supports writing it. Anything else is saved as PNG, and so is the output to stdout (`-o -`).
 - **Blur**: Blurring is not a safe way to hide sensitive text. Blurred or pixelated text can often be recovered ([Hill et al., 2016](https://petsymposium.org/popets/2016/popets-2016-0047.pdf)). Use a filled rectangle instead.
 
 ## Installation

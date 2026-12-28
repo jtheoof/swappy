@@ -16,14 +16,65 @@ GdkPixbuf *pixbuf_get_from_state(struct swappy_state *state) {
   return pixbuf;
 }
 
+// Name of the format to write for this path, from its extension. PNG when there
+// is no extension, or when the format can't be written. ICO is skipped: it is
+// limited to 256x256 pixels.
+static char *format_from_path(const char *path) {
+  char *basename = g_path_get_basename(path);
+  const char *extension = strrchr(basename, '.');
+  char *found = NULL;
+  GSList *formats = gdk_pixbuf_get_formats();
+
+  for (GSList *l = formats; extension && !found && l; l = l->next) {
+    GdkPixbufFormat *format = l->data;
+    char *name = gdk_pixbuf_format_get_name(format);
+
+    if (gdk_pixbuf_format_is_writable(format) && g_strcmp0(name, "ico") != 0) {
+      char **extensions = gdk_pixbuf_format_get_extensions(format);
+      for (char **e = extensions; *e && !found; e++) {
+        if (g_ascii_strcasecmp(*e, extension + 1) == 0) {
+          found = g_strdup(name);
+        }
+      }
+      g_strfreev(extensions);
+    }
+    g_free(name);
+  }
+
+  g_slist_free(formats);
+  g_free(basename);
+  return found ? found : g_strdup("png");
+}
+
+// JPEG has no transparency, and some savers turn an image with an alpha channel
+// into a grayscale one: draw it over white instead.
+static GdkPixbuf *flatten(GdkPixbuf *pixbuf) {
+  int width = gdk_pixbuf_get_width(pixbuf);
+  int height = gdk_pixbuf_get_height(pixbuf);
+  GdkPixbuf *flat = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, width, height);
+
+  if (flat) {
+    gdk_pixbuf_fill(flat, 0xffffffff);
+    gdk_pixbuf_composite(pixbuf, flat, 0, 0, width, height, 0, 0, 1, 1,
+                         GDK_INTERP_NEAREST, 255);
+  }
+  return flat;
+}
+
 static void write_file(GdkPixbuf *pixbuf, char *path) {
   GError *error = NULL;
-  gdk_pixbuf_savev(pixbuf, path, "png", NULL, NULL, &error);
+  char *format = format_from_path(path);
+  GdkPixbuf *flat = g_strcmp0(format, "jpeg") == 0 ? flatten(pixbuf) : NULL;
+
+  gdk_pixbuf_savev(flat ? flat : pixbuf, path, format, NULL, NULL, &error);
 
   if (error != NULL) {
     g_critical("unable to save drawing area to pixbuf: %s", error->message);
     g_error_free(error);
   }
+
+  g_clear_object(&flat);
+  g_free(format);
 }
 
 void pixbuf_save_state_to_folder(GdkPixbuf *pixbuf, char *folder,
