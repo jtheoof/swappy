@@ -3,6 +3,12 @@ i18n = import('i18n')
 # define GETTEXT_PACKAGE
 add_project_arguments('-DGETTEXT_PACKAGE="swappy"', language:'c')
 
+# where the translations are installed
+add_project_arguments(
+    '-DLOCALEDIR="@0@"'.format(join_paths(get_option('prefix'), get_option('localedir'))),
+    language: 'c'
+)
+
 i18n.gettext(meson.project_name(),
     args: '--directory=' + meson.source_root()
 )
