@@ -35,7 +35,7 @@ git_get_release_version() {
 
 npx_standard_version() {
   echo "setting up new standard version with npx..."
-  npx standard-version --sign
+  npx standard-version@9.5.0 --sign
 }
 
 git_push_tags() {
