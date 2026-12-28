@@ -40,6 +40,9 @@ to: *$HOME/Desktop*.
 
 	If set to *-*, prints the final surface to *stdout*.
 
+	The file extension sets the format, such as *.jpg* or *.webp*, if gdk-pixbuf
+	supports writing it. Anything else, *stdout* included, is saved as PNG.
+
 	Note that the *Save* button will save the image to the config *save_dir*
 	parameter, as described in the DESCRIPTION section.
 
@@ -84,7 +87,7 @@ The following lines can be used as swappy's default:
 ```
 
 - *save_dir* is where swappshots will be saved, can contain env variables, when it does not exist, swappy attempts to create it first, but does not abort if directory creation fails
-- *save_filename_format* is the filename template, if it contains a date format, this will be parsed into a timestamp. Format is detailed in strftime(3). If this date format is missing, filename will have no timestamp
+- *save_filename_format* is the filename template, if it contains a date format, this will be parsed into a timestamp. Format is detailed in strftime(3). If this date format is missing, filename will have no timestamp. The file extension sets the format, as with *--output-file*
 - *show_panel* is used to toggle the paint panel on or off upon startup
 - *show_decorations* is used to toggle the toolbar, window decorations and image gutter on or off upon startup (setting it to *false* leaves only the image, use keyboard shortcuts to edit)
 - *line_size* is the default line size (must be between 1 and 50)
