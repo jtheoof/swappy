@@ -27,7 +27,7 @@ msgstr "Taille du texte"
 
 #: res/swappy.glade:629
 msgid "Transparency"
-msgstr ""
+msgstr "Transparence"
 
 #: res/swappy.glade:695
 msgid "Fill shape"
@@ -39,11 +39,11 @@ msgstr "Activer/Désactiver le remplissage de forme"
 
 #: res/swappy.glade:712
 msgid "Transparent"
-msgstr ""
+msgstr "Transparent"
 
 #: res/swappy.glade:717
 msgid "Toggle transparency"
-msgstr ""
+msgstr "Activer/Désactiver la transparence"
 
 #: res/swappy.glade:792
 msgid "Toggle Paint Panel"
