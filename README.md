@@ -153,6 +153,7 @@ Other compositors usually have an equivalent rule that matches on app id.
 - [Gentoo](https://packages.gentoo.org/packages/gui-apps/swappy)
 - [openSUSE](https://build.opensuse.org/package/show/X11:Wayland/swappy)
 - [Void Linux](https://github.com/void-linux/void-packages/tree/master/srcpkgs/swappy)
+- [FreeBSD](https://www.freshports.org/graphics/swappy)
 
 ## Building from source
 
