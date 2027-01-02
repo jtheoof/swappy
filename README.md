@@ -171,11 +171,18 @@ Optional dependencies:
 - `wl-clipboard` (to make sure the copy is saved if you close swappy)
 - `otf-font-awesome` (to draw the paint icons properly)
 
-Then run:
+Then run, for a regular build:
 
 ```sh
 meson setup build
 ninja -C build
+```
+
+...or, for the debug:
+
+```sh
+meson setup --buildtype=debug build-debug
+ninja -C build-debug
 ```
 
 ### i18n

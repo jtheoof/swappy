@@ -5,6 +5,7 @@ project(
 	license: 'MIT',
 	meson_version: '>=0.48.0',
 	default_options: [
+		'buildtype=debugoptimized',
 		'c_std=c11',
 		'warning_level=2',
 		'werror=true',
@@ -31,6 +32,23 @@ add_project_arguments('-Wno-unused-parameter', language: 'c')
 swappy_inc = include_directories('include')
 
 cc = meson.get_compiler('c')
+
+add_project_arguments(cc.get_supported_arguments(
+	'-fstack-protector-strong',
+	'-fstack-clash-protection',
+	'-Wformat',
+	'-Wformat-security',
+), language: 'c')
+add_project_link_arguments(cc.get_supported_link_arguments(
+	'-Wl,-z,relro',
+	'-Wl,-z,now',
+), language: 'c')
+
+# Fortification needs it
+optimized = get_option('optimization') not in ['0', 'plain'] and '-O0' not in get_option('c_args')
+if optimized and not ' '.join(get_option('c_args')).contains('_FORTIFY_SOURCE')
+	add_project_arguments('-D_FORTIFY_SOURCE=2', language: 'c')
+endif
 
 if cc.get_id() == 'clang'
     message('clang')
