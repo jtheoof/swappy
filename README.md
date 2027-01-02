@@ -201,7 +201,7 @@ See the [meson documentation](https://mesonbuild.com/Localisation.html) for deta
 
 ## Contributing
 
-Pull requests are welcome. This project uses [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) to automate changelog generation.
+Pull requests are welcome, including AI-assisted ones. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Release
 
